@@ -4,6 +4,41 @@ PSUEDOCODE
 
 <!--
 
+Create a function and give it the name getComputerChoice.
+  The function should generate 3 random numbers or sets of numbers.
+     IF getComputerChoice is within the range of the first number or sets of numbers, return "ROCK".
+     ELSE IF getComputerChoice is within the range of the second number or sets of numbers, return "PAPPER".
+     ELSE if getComputerChoice is within the range of the third number or sets of numbers, returnn "SCISSORS".
+
+Create a function and give it the name getHumanChoice.
+  The function should get a choice from the user.
+
+Create two variables in the Global Scope, give them an initial value of 0.
+   humanScore.
+   computerScore.
+
+Create a new function and give it the name playRound.
+  playRound should have two parameters:
+    * humanChoice.
+    *computerChoice.
+  These parameters should take the humanChoice and computerChoice as arguments.
+  Make the humanChoice parameter case-insesitive.
+  At the end of each round, the playRound function should display a string value representing the winner and the looser of the round.
+  Increment the humanScore or computerScore by 1 based on the winner of the round.
+
+Create a new function and give it a name playGame.
+  Nest the playRound function and the two score variables inside the playGame function.
+  The playGame function should be able to call the playRound function 5 times.
+  The playGame function should keep track of the scores after each round anad announce the winner of the game after the 5th round.
+
+-->
+
+# rock_paper_scissors
+
+PSUEDOCODE
+
+<!--
+
 Create a function named getComputerChoice.
 
     Generate a random number between 0 and 1.
