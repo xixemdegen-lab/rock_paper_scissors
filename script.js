@@ -25,7 +25,7 @@ function getComputerChoice() {
         computerChoice = 'SCISSORS';
     }
 
-    return computerChoice;
+    return computerChoice.toLocaleLowerCase();
 }
 
 // Create a function named getHumanChoice.
@@ -46,6 +46,7 @@ function getHumanChoice() {
 
 let humanScore = 0;
 let computerScore = 0;
+
 // Create a function named playRound with two parameters.
 
 //     humanChoice
@@ -63,6 +64,28 @@ let computerScore = 0;
 //         Display "Computer wins this round."
 
 //     Display the current scores.
+
+function playRound(humanChoice, computerChoice) {
+    let roundScoreDisplay;
+    if (humanChoice === computerChoice) {
+        roundScoreDisplay = "It's a tie.";
+    } else if (humanChoice === 'paper' && computerChoice === 'rock') {
+        humanScore++;
+        roundScoreDisplay = 'You win this round.';
+    } else if (humanChoice === 'rock' && computerChoice === 'scissors') {
+        humanScore++;
+        roundScoreDisplay = 'You win this round.';
+    } else if (humanChoice === 'scissors' && computerChoice === 'paper') {
+        humanScore++;
+        roundScoreDisplay = 'You win this round.';
+    } else {
+        computerScore++;
+        roundScoreDisplay = 'Computer wins this round.';
+    }
+
+    return `Scores: You : ${humanScore} | Computer : ${computerScore}. ${roundScoreDisplay}`;
+}
+console.log(playRound(getHumanChoice(), getComputerChoice()));
 
 // Create a function named playGame.
 
