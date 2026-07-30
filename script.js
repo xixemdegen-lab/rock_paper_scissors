@@ -10,19 +10,17 @@ function getComputerChoice() {
         computerChoice = 'SCISSORS';
     }
 
-    return computerChoice.toLocaleLowerCase();
+    return computerChoice.toLowerCase();
 }
 
 function getHumanChoice() {
-    let humanChoice = prompt('Rock, Paper or Scissors?').toLocaleLowerCase();
-    return humanChoice;
+    return prompt('Rock, Paper or Scissors?').toLowerCase();
 }
-
-let finalScore;
 
 function playGame() {
     let humanScore = 0;
     let computerScore = 0;
+    let finalScore;
 
     function playRound(humanChoice, computerChoice) {
         let roundScoreDisplay;
@@ -48,14 +46,6 @@ function playGame() {
                   
                                             Round Winner:
                                         ${roundScoreDisplay}`);
-
-        return `
-            Hands:                                      Scores: 
-                  You : ${humanChoice}                         You : ${humanScore} 
-                  Computer: ${computerChoice}                  Computer : ${computerScore}
-                  
-                                            Round Winner:
-                                        ${roundScoreDisplay}`;
     }
 
     for (let i = 1; i <= 5; i++) {
@@ -74,8 +64,6 @@ function playGame() {
                       Final Score: You: ${humanScore} | Computer: ${computerScore}`;
     }
     alert(finalScore);
-    console.log(finalScore);
-    return finalScore;
 }
 
-playGame();
+//playGame();
