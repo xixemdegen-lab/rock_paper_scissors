@@ -38,13 +38,14 @@ function getHumanChoice() {
     let humanChoice = prompt('Rock, Paper or Scissors?').toLocaleLowerCase();
     return humanChoice;
 }
-console.log(getHumanChoice());
 
 // Create two global variables.
 
 //     humanScore = 0
 //     computerScore = 0
 
+let humanScore = 0;
+let computerScore = 0;
 // Create a function named playRound with two parameters.
 
 //     humanChoice
