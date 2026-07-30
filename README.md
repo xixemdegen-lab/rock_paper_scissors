@@ -1,1 +1,69 @@
 # rock_paper_scissors
+
+PSUEDOCODE
+
+<!--
+
+Create a function named getComputerChoice.
+
+    Generate a random number between 0 and 1.
+
+    IF the random number is less than 1/3
+        Return "ROCK"
+
+    ELSE IF the random number is less than 2/3
+        Return "PAPER"
+
+    ELSE
+        Return "SCISSORS"
+
+
+Create a function named getHumanChoice.
+
+    Ask the user for their choice.
+    Convert the user's input to lowercase.
+    Return the user's choice.
+
+
+Create two global variables.
+
+    humanScore = 0
+    computerScore = 0
+
+
+Create a function named playRound with two parameters.
+
+    humanChoice
+    computerChoice
+
+    IF humanChoice is equal to computerChoice
+        Display "It's a tie."
+
+    ELSE IF humanChoice beats computerChoice
+        Increase humanScore by 1.
+        Display "You win this round."
+
+    ELSE
+        Increase computerScore by 1.
+        Display "Computer wins this round."
+
+    Display the current scores.
+
+
+Create a function named playGame.
+
+    Repeat 5 times
+
+        Get the human's choice.
+        Get the computer's choice.
+        Call playRound using both choices.
+
+    IF humanScore is greater than computerScore
+        Display "You win the game!"
+
+    ELSE IF computerScore is greater than humanScore
+        Display "Computer wins the game!"
+
+    ELSE
+        Display "The game ends in a tie."
+-->
