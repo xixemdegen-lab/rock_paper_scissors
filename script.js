@@ -34,6 +34,12 @@ function getComputerChoice() {
 //     Convert the user's input to lowercase.
 //     Return the user's choice.
 
+function getHumanChoice() {
+    let humanChoice = prompt('Rock, Paper or Scissors?').toLocaleLowerCase();
+    return humanChoice;
+}
+console.log(getHumanChoice());
+
 // Create two global variables.
 
 //     humanScore = 0
