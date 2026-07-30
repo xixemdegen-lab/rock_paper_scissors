@@ -15,14 +15,17 @@
 
 function getComputerChoice() {
     const randomNumber = Math.random();
+    let computerChoice;
 
     if (randomNumber < 1 / 3) {
-        return 'Rock';
+        computerChoice = 'ROCK';
     } else if (randomNumber < 2 / 3) {
-        return 'PAPER';
+        computerChoice = 'PAPER';
     } else {
-        return 'SCISSORS';
+        computerChoice = 'SCISSORS';
     }
+
+    return computerChoice;
 }
 
 // Create a function named getHumanChoice.
