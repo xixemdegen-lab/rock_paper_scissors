@@ -26,13 +26,11 @@ function playGame() {
         let roundScoreDisplay;
         if (humanChoice === computerChoice) {
             roundScoreDisplay = "It's a tie.";
-        } else if (humanChoice === 'paper' && computerChoice === 'rock') {
-            humanScore++;
-            roundScoreDisplay = 'You win this round.';
-        } else if (humanChoice === 'rock' && computerChoice === 'scissors') {
-            humanScore++;
-            roundScoreDisplay = 'You win this round.';
-        } else if (humanChoice === 'scissors' && computerChoice === 'paper') {
+        } else if (
+            (humanChoice === 'paper' && computerChoice === 'rock') ||
+            (humanChoice === 'rock' && computerChoice === 'scissors') ||
+            (humanChoice === 'scissors' && computerChoice === 'paper')
+        ) {
             humanScore++;
             roundScoreDisplay = 'You win this round.';
         } else {
