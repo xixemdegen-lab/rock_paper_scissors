@@ -1,3 +1,10 @@
+const playerScore = document.querySelector('.player-score');
+const finalScoreRemark = document.querySelector('.final-score-remark');
+const computerScore = document.querySelector('.computer-score');
+const roundCount = document.querySelector('.round-count');
+const roundDetail = document.querySelector('.round-detail');
+const choiceButtons = document.querySelector('.buttons-container');
+
 function getComputerChoice() {
     const randomNumber = Math.random();
     let computerChoice;
