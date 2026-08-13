@@ -20,23 +20,39 @@ function getComputerChoice() {
     return computerChoice.toLowerCase();
 }
 
-function getHumanChoice() {
-    return prompt('Rock, Paper or Scissors?').toLowerCase();
-}
+let playerChoice;
+
+choiceButtons.addEventListener('click', (event) => {
+    let btn = event.target;
+
+    switch (btn.id) {
+        case 'rock-btn':
+            playerChoice = 'rock';
+            break;
+        case 'paper-btn':
+            playerChoice = 'paper';
+            break;
+        case 'scissors-btn':
+            playerChoice = 'scissors';
+            break;
+    }
+    playGame();
+    return playerChoice.toLowerCase();
+});
 
 function playGame() {
     let humanScore = 0;
     let computerScore = 0;
     let finalScore;
-
-    function playRound(humanChoice, computerChoice) {
+    playRound(playerChoice, getComputerChoice());
+    function playRound(playerChoice, computerChoice) {
         let roundScoreDisplay;
-        if (humanChoice === computerChoice) {
+        if (playerChoice === computerChoice) {
             roundScoreDisplay = "It's a tie.";
         } else if (
-            (humanChoice === 'paper' && computerChoice === 'rock') ||
-            (humanChoice === 'rock' && computerChoice === 'scissors') ||
-            (humanChoice === 'scissors' && computerChoice === 'paper')
+            (playerChoice === 'paper' && computerChoice === 'rock') ||
+            (playerChoice === 'rock' && computerChoice === 'scissors') ||
+            (playerChoice === 'scissors' && computerChoice === 'paper')
         ) {
             humanScore++;
             roundScoreDisplay = 'You win this round.';
@@ -44,31 +60,24 @@ function playGame() {
             computerScore++;
             roundScoreDisplay = 'Computer wins this round.';
         }
-        alert(`
-            Hands:                                      Scores: 
-                  You : ${humanChoice}                         You : ${humanScore} 
-                  Computer: ${computerChoice}                  Computer : ${computerScore}
-                  
-                                            Round Winner:
-                                        ${roundScoreDisplay}`);
+        // alert(`
+        //         Hands:                                      Scores:
+        //               You : ${playerChoice}                         You : ${humanScore}
+        //               Computer: ${computerChoice}                  Computer : ${computerScore}
+        //                                         Round Winner:
+        //                                     ${roundScoreDisplay}`);
     }
-
-    for (let i = 1; i <= 5; i++) {
-        // console.log(playRound(getHumanChoice(), getComputerChoice()));
-        playRound(getHumanChoice(), getComputerChoice());
-    }
-
-    if (humanScore > computerScore) {
-        finalScore = `Congratulations you won the Game!
-                      Final Score: You: ${humanScore} | Computer: ${computerScore}`;
-    } else if (humanScore < computerScore) {
-        finalScore = `Computer wins the game.
-                      Final Score: You: ${humanScore} | Computer: ${computerScore}`;
-    } else {
-        finalScore = `The game ends in a tie.
-                      Final Score: You: ${humanScore} | Computer: ${computerScore}`;
-    }
-    alert(finalScore);
+    // if (humanScore > computerScore) {
+    //     finalScore = `Congratulations you won the Game!
+    //                       Final Score: You: ${humanScore} | Computer: ${computerScore}`;
+    // } else if (humanScore < computerScore) {
+    //     finalScore = `Computer wins the game.
+    //                       Final Score: You: ${humanScore} | Computer: ${computerScore}`;
+    // } else {
+    //     finalScore = `The game ends in a tie.
+    //                       Final Score: You: ${humanScore} | Computer: ${computerScore}`;
+    // }
+    // alert(finalScore);
 }
 
 //playGame();
