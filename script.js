@@ -1,9 +1,21 @@
 const playerScore = document.querySelector('.player-score');
 const finalScoreRemark = document.querySelector('.final-score-remark');
-const computerScore = document.querySelector('.computer-score');
+const botScore = document.querySelector('.computer-score');
 const roundCount = document.querySelector('.round-count');
 const roundDetail = document.querySelector('.round-detail');
 const choiceButtons = document.querySelector('.buttons-container');
+const playerHand = document.querySelector('.player-hand');
+const botHand = document.querySelector('.bot-hand');
+
+playerScore.textContent = 0;
+botScore.textContent = 0;
+roundCount.textContent = 0;
+let humanScore = 0;
+let computerScore = 0;
+let roundsPlayed = 0;
+let finalScore;
+
+// COMPUTER CHOICE LOGIC
 
 function getComputerChoice() {
     const randomNumber = Math.random();
@@ -20,8 +32,9 @@ function getComputerChoice() {
     return computerChoice.toLowerCase();
 }
 
-let playerChoice;
+// PLAYER CHOICE LOGIC
 
+let playerChoice;
 choiceButtons.addEventListener('click', (event) => {
     let btn = event.target;
 
@@ -40,14 +53,18 @@ choiceButtons.addEventListener('click', (event) => {
     return playerChoice.toLowerCase();
 });
 
+// GAME PLAY LOGIC
+
 function playGame() {
-    let humanScore = 0;
-    let computerScore = 0;
-    let finalScore;
+    playerScore.textContent = '';
+    botScore.textContent = '';
+    roundCount.textContent = '';
+
     playRound(playerChoice, getComputerChoice());
     function playRound(playerChoice, computerChoice) {
         let roundScoreDisplay;
         if (playerChoice === computerChoice) {
+            roundsPlayed++;
             roundScoreDisplay = "It's a tie.";
         } else if (
             (playerChoice === 'paper' && computerChoice === 'rock') ||
@@ -55,17 +72,39 @@ function playGame() {
             (playerChoice === 'scissors' && computerChoice === 'paper')
         ) {
             humanScore++;
+            roundsPlayed++;
             roundScoreDisplay = 'You win this round.';
         } else {
             computerScore++;
+            roundsPlayed++;
             roundScoreDisplay = 'Computer wins this round.';
         }
-        // alert(`
-        //         Hands:                                      Scores:
-        //               You : ${playerChoice}                         You : ${humanScore}
-        //               Computer: ${computerChoice}                  Computer : ${computerScore}
-        //                                         Round Winner:
-        //                                     ${roundScoreDisplay}`);
+
+        switch (playerChoice) {
+            case 'rock':
+                playerHand.textContent = '✊';
+                break;
+            case 'paper':
+                playerHand.textContent = '🖐️';
+                break;
+            case 'scissors':
+                playerHand.textContent = '✌️';
+        }
+        switch (computerChoice) {
+            case 'rock':
+                botHand.textContent = '✊';
+                break;
+            case 'paper':
+                botHand.textContent = '🖐️';
+                break;
+            case 'scissors':
+                botHand.textContent = '✌️';
+        }
+
+        playerScore.textContent += humanScore;
+        botScore.textContent += computerScore;
+        roundCount.textContent += roundsPlayed;
+        roundDetail.textContent = roundScoreDisplay;
     }
     // if (humanScore > computerScore) {
     //     finalScore = `Congratulations you won the Game!
@@ -79,5 +118,3 @@ function playGame() {
     // }
     // alert(finalScore);
 }
-
-//playGame();

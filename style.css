@@ -148,7 +148,7 @@ body {
     padding: 30px;
     border-radius: 20px;
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
 }
 .round-detail {
@@ -156,6 +156,37 @@ body {
     text-align: center;
     color: #67fa05;
     font-weight: 600;
+}
+.player-hand-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+}
+.player-hand-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #67fa05;
+}
+.player-hand {
+    font-size: 3rem;
+}
+
+.bot-hand-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+}
+.bot-hand-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #f71505;
+}
+.bot-hand {
+    font-size: 3rem;
 }
 
 .buttons-container {
