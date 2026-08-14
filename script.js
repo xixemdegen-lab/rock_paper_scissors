@@ -15,6 +15,8 @@ let computerScore = 0;
 let roundsPlayed = 0;
 let finalScore;
 
+let buttonsLocked = false;
+
 // COMPUTER CHOICE LOGIC
 
 function getComputerChoice() {
@@ -36,6 +38,10 @@ function getComputerChoice() {
 
 let playerChoice;
 choiceButtons.addEventListener('click', (event) => {
+    if (buttonsLocked === true) {
+        return;
+    }
+
     let btn = event.target;
 
     switch (btn.id) {
@@ -106,6 +112,67 @@ function playGame() {
         roundCount.textContent += roundsPlayed;
         roundDetail.textContent = roundScoreDisplay;
     }
+
+    if (humanScore === 5) {
+        finalScoreRemark.textContent = 'Congrations you Won the Game!';
+        roundDetail.textContent = `Game Over at ${roundsPlayed}th Round`;
+        buttonsLocked = true;
+
+        const restartGame = document.createElement('button');
+        restartGame.textContent = 'Restart Game';
+        restartGame.classList.add('reset-btn');
+
+        const resetBtnContainer = document.querySelector('.reset-btn-container');
+        resetBtnContainer.appendChild(restartGame);
+
+        restartGame.addEventListener('click', () => {
+            humanScore = 0;
+            computerScore = 0;
+            roundsPlayed = 0;
+
+            playerScore.textContent = 0;
+            botScore.textContent = 0;
+            roundCount.textContent = 0;
+            playerHand.textContent = '';
+            botHand.textContent = '';
+            roundDetail.textContent = '';
+            finalScoreRemark.textContent = '';
+
+            restartGame.remove();
+            buttonsLocked = false;
+        });
+    }
+
+    if (computerScore === 5) {
+        finalScoreRemark.textContent = 'You lost the Game!';
+        roundDetail.textContent = `Game Over at ${roundsPlayed}th Round`;
+        buttonsLocked = true;
+
+        const restartGame = document.createElement('button');
+        restartGame.textContent = 'Restart Game';
+        restartGame.classList.add('reset-btn');
+
+        const resetBtnContainer = document.querySelector('.reset-btn-container');
+        resetBtnContainer.appendChild(restartGame);
+
+        restartGame.addEventListener('click', () => {
+            humanScore = 0;
+            computerScore = 0;
+            roundsPlayed = 0;
+
+            playerScore.textContent = 0;
+            botScore.textContent = 0;
+            roundCount.textContent = 0;
+            playerHand.textContent = '';
+            botHand.textContent = '';
+            roundDetail.textContent = '';
+            finalScoreRemark.textContent = '';
+
+            restartGame.remove();
+            buttonsLocked = false;
+        });
+    }
+
     // if (humanScore > computerScore) {
     //     finalScore = `Congratulations you won the Game!
     //                       Final Score: You: ${humanScore} | Computer: ${computerScore}`;

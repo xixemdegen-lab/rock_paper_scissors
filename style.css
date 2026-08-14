@@ -194,6 +194,8 @@ body {
     display: flex;
     justify-content: space-evenly;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
 }
 .buttons-container button {
     width: 150px;
@@ -219,4 +221,23 @@ body {
     color: #ffff;
     border: 2px solid #8f1f03;
     border-radius: 10px;
+}
+
+.reset-btn-container {
+    padding: 20px;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+.reset-btn {
+    width: 150px;
+    padding: 14px;
+    font-family: inherit;
+    font-size: 1.6rem;
+    font-weight: 600;
+    cursor: pointer;
+    background: none;
+    border: 2px solid #0e8f03;
+    border-radius: 10px;
+    color: #0e8f03;
 }
